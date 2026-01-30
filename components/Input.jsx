@@ -1,12 +1,14 @@
 import React from 'react'
 import { useState } from 'react'
+import useWeather from '../context/CityDetails'
 const Input = () => {
-    const [Inputdata,setInput]=useState()
+  const data= useWeather();
+// console.log(data.City)
   return (
     <div>
-      <input type="text" value={Inputdata}
+      <input type="text" value={data.City}
         placeholder="Enter your name"
-        onChange={(e) => setName(e.target.value)}/>
+        onChange={(e) => data.setCity(e.target.value)}/>
     </div>
   )
 }
