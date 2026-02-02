@@ -8,6 +8,7 @@ const useWeather = () => {
 export const DataProvider = (props) => {
     const [City, setCity] = useState(null)
     const [Weather, setWeather] = useState(null)
+    const[isFetched,setFetch]=useState(false)
     const fetchdata = async () => {
         try {
             const wth_data = await Weather_Data(City)
@@ -16,8 +17,20 @@ export const DataProvider = (props) => {
             console.error(e)
         }
     }
+
+  const fetchLocation = () => {
+    navigator.geolocation.getCurrentPosition(
+      async (pos) =>{
+            const wth_data = await Weather_Data(`${pos.coords.latitude},${pos.coords.longitude}`)
+            setWeather(wth_data)
+            setFetch(true)
+        } 
+    );
+  };
+
+
     return (
-        <CityContext.Provider value={{ City, setCity, Weather, fetchdata }}>
+        <CityContext.Provider value={{ City, setCity, Weather, fetchdata,setWeather,fetchLocation, setFetch, isFetched }}>
             {props.children}
         </CityContext.Provider>
     )

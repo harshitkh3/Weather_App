@@ -7,7 +7,7 @@ const Input = () => {
   return (
     <div>
       <input type="text" value={data.City}
-        placeholder="Enter your name"
+        placeholder="Enter City name"
         onChange={(e) => data.setCity(e.target.value)}/>
     </div>
   )
