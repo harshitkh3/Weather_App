@@ -144,6 +144,7 @@ button {
   box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
   text-transform: uppercase;
   letter-spacing: 1px;
+  flex: 1 1 auto;
 }
 
 button:hover {
